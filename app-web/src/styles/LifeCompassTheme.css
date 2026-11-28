@@ -1,0 +1,41 @@
+.lifecompass {
+  /* LifeCompass light palette */
+  --lc-ink: #151b22;
+  --lc-muted: #59616b;
+  --lc-teal: #087f70;
+  --lc-teal-hover: #066c60;
+  --lc-border: #d4dbe1;
+  --lc-border-strong: #b7c2cc;
+  --lc-border-subtle: #dfe3e6;
+  --lc-border-hover: #7ab9af;
+  --lc-surface: #f4f6f6;
+  --lc-surface-raised: #fff;
+  --lc-on-accent: #fff;
+  --lc-surface-card: rgb(255 255 255 / 62%);
+  --lc-focus-soft: rgb(8 127 112 / 13%);
+  --lc-focus-strong: rgb(8 127 112 / 28%);
+  --lc-shadow-search: 0 1px 2px rgb(21 27 34 / 4%);
+  --lc-icon-brand: var(--lc-teal);
+  --lc-icon-topic: var(--lc-teal);
+  --lc-icon-topic-bg: #e3f2ee;
+  --lc-icon-warning: #a45b16;
+  --lc-icon-warning-bg: #fff0dc;
+  --lc-icon-service: #376b91;
+  --lc-icon-service-bg: #e8f1f8;
+  --lc-icon-success: var(--lc-teal);
+
+  /* Typography */
+  --lc-font-family: var(--font-sans);
+  --lc-font-size-xs: 11px;
+  --lc-font-size-sm: 13px;
+  --lc-font-size-md: 14px;
+  --lc-font-size-base: 16px;
+  --lc-font-size-lg: 18px;
+  --lc-font-size-xl: 20px;
+
+  /* Shape and motion */
+  --lc-radius-control: 8px;
+  --lc-radius-search: 10px;
+  --lc-radius-card: 12px;
+  --lc-transition-fast: 140ms ease;
+}
