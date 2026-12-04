@@ -34,7 +34,7 @@ export default function LifeCompassHome() {
   return (
     <div className="lifecompass">
       <header className="lifecompass__header">
-        <Link className="lifecompass__brand" href="#home" aria-label="LifeCompass home">
+        <Link className="lifecompass__brand" href="/" aria-label="LifeCompass home">
           <Image
             src="/logo.png"
             alt=""
@@ -45,13 +45,6 @@ export default function LifeCompassHome() {
           />
           <span>LifeCompass AI</span>
         </Link>
-        {/* <button
-          className="lifecompass__saved-link"
-          type="button"
-          onClick={() => window.alert("Saved answers will be available here.")}
-        >
-          Saved answers
-        </button> */}
       </header>
 
       <main className="lifecompass__main" id="home">
