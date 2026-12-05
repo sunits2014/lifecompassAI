@@ -8,9 +8,12 @@ It isn't a product. It's a working system built in vertical slices.
 - **app-web**: React + Next.js (App Router, TypeScript, TanStack Query). Domain selector, source admin, ask/chat screen with citations, ingestion job status.
 - **platform-api**: Java 25 + Spring Boot. REST contract, validation, JPA/Hibernate, Flyway, domain registry, job lifecycle, error handling, integration tests with Testcontainers.
 - **rag-service**: Python + FastAPI. Ingestion, chunking, embeddings, pgvector retrieval, hybrid search, grounded generation, evaluation.
-- **infra**: Docker Compose with PostgreSQL 16 + pgvector.
+- **infra**: Docker Compose with PostgreSQL 16 + pgvector. RabbitMQ (request queue) and Redis (answer cache) are planned.
+- **app-mobile (planned)**: Flutter app for Android and iOS on the same platform API.
 
-**Request flow:** React → Spring Boot → FastAPI RAG → pgvector → LLM → cited answer → back through Java to React.
+**Planned request flow:**
+- **Cached:** React → Spring Boot → Redis → cited answer back to React.
+- **Not cached:** React → Spring Boot → RabbitMQ, and React receives an answer ID. A Spring Boot consumer then calls FastAPI RAG → pgvector → LLM and stores the cited answer. React polls until it is ready.
 
 ## App goal
 LifeCompass aims to help people make informed decisions by turning trusted, domain-specific
@@ -132,4 +135,5 @@ npm run dev
 
 ## Documentation
 
-- [Architecture](docs/architecture.md)
+- [Web and platform architecture](docs/web-app-architecture.md)
+- [Mobile architecture](docs/mobile_app_architecture.md)
